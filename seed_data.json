@@ -1,0 +1,273 @@
+{
+  "job_descriptions": [
+    {
+      "_id": "jd001",
+      "title": "Senior Python Developer",
+      "description": "We are looking for an experienced Python developer to join our team. You will work on building scalable backend services using Django and Flask.",
+      "required_skills": [
+        {"skill": "Python", "weight": 1.0},
+        {"skill": "Django", "weight": 0.9},
+        {"skill": "REST API", "weight": 0.8},
+        {"skill": "PostgreSQL", "weight": 0.7},
+        {"skill": "Docker", "weight": 0.6}
+      ],
+      "recruiter_id": "recruiter001",
+      "applicants": [],
+      "created_at": "2024-01-15T10:00:00Z",
+      "updated_at": "2024-01-15T10:00:00Z"
+    },
+    {
+      "_id": "jd002",
+      "title": "Full Stack JavaScript Developer",
+      "description": "Join our team to build modern web applications using React and Node.js. Experience with MongoDB and AWS is a plus.",
+      "required_skills": [
+        {"skill": "JavaScript", "weight": 1.0},
+        {"skill": "React", "weight": 0.9},
+        {"skill": "Node.js", "weight": 0.9},
+        {"skill": "MongoDB", "weight": 0.7},
+        {"skill": "AWS", "weight": 0.6}
+      ],
+      "recruiter_id": "recruiter001",
+      "applicants": [],
+      "created_at": "2024-01-16T10:00:00Z",
+      "updated_at": "2024-01-16T10:00:00Z"
+    },
+    {
+      "_id": "jd003",
+      "title": "Machine Learning Engineer",
+      "description": "We need an ML engineer to develop and deploy machine learning models. Experience with TensorFlow and PyTorch required.",
+      "required_skills": [
+        {"skill": "Python", "weight": 1.0},
+        {"skill": "TensorFlow", "weight": 0.9},
+        {"skill": "PyTorch", "weight": 0.8},
+        {"skill": "Machine Learning", "weight": 1.0},
+        {"skill": "Deep Learning", "weight": 0.9}
+      ],
+      "recruiter_id": "recruiter002",
+      "applicants": [],
+      "created_at": "2024-01-17T10:00:00Z",
+      "updated_at": "2024-01-17T10:00:00Z"
+    },
+    {
+      "_id": "jd004",
+      "title": "DevOps Engineer",
+      "description": "Looking for a DevOps engineer to manage our infrastructure and CI/CD pipelines. Kubernetes and Docker experience essential.",
+      "required_skills": [
+        {"skill": "Docker", "weight": 1.0},
+        {"skill": "Kubernetes", "weight": 0.9},
+        {"skill": "CI/CD", "weight": 0.9},
+        {"skill": "AWS", "weight": 0.8},
+        {"skill": "Terraform", "weight": 0.7}
+      ],
+      "recruiter_id": "recruiter002",
+      "applicants": [],
+      "created_at": "2024-01-18T10:00:00Z",
+      "updated_at": "2024-01-18T10:00:00Z"
+    },
+    {
+      "_id": "jd005",
+      "title": "Frontend Developer",
+      "description": "Join our frontend team to build beautiful and responsive user interfaces. React and TypeScript experience required.",
+      "required_skills": [
+        {"skill": "React", "weight": 1.0},
+        {"skill": "TypeScript", "weight": 0.9},
+        {"skill": "CSS", "weight": 0.8},
+        {"skill": "JavaScript", "weight": 0.9},
+        {"skill": "Redux", "weight": 0.7}
+      ],
+      "recruiter_id": "recruiter003",
+      "applicants": [],
+      "created_at": "2024-01-19T10:00:00Z",
+      "updated_at": "2024-01-19T10:00:00Z"
+    },
+    {
+      "_id": "jd006",
+      "title": "Backend Developer (Node.js)",
+      "description": "We need a backend developer to build RESTful APIs and microservices using Node.js and Express.",
+      "required_skills": [
+        {"skill": "Node.js", "weight": 1.0},
+        {"skill": "Express", "weight": 0.9},
+        {"skill": "MongoDB", "weight": 0.8},
+        {"skill": "REST API", "weight": 0.9},
+        {"skill": "JavaScript", "weight": 1.0}
+      ],
+      "recruiter_id": "recruiter003",
+      "applicants": [],
+      "created_at": "2024-01-20T10:00:00Z",
+      "updated_at": "2024-01-20T10:00:00Z"
+    },
+    {
+      "_id": "jd007",
+      "title": "Data Engineer",
+      "description": "Looking for a data engineer to build data pipelines and ETL processes. Experience with Spark and Airflow preferred.",
+      "required_skills": [
+        {"skill": "Python", "weight": 1.0},
+        {"skill": "Spark", "weight": 0.9},
+        {"skill": "Airflow", "weight": 0.8},
+        {"skill": "SQL", "weight": 0.9},
+        {"skill": "Data Pipeline", "weight": 0.9}
+      ],
+      "recruiter_id": "recruiter004",
+      "applicants": [],
+      "created_at": "2024-01-21T10:00:00Z",
+      "updated_at": "2024-01-21T10:00:00Z"
+    },
+    {
+      "_id": "jd008",
+      "title": "Security Engineer",
+      "description": "We need a security engineer to ensure our systems are secure. Experience with penetration testing and security audits required.",
+      "required_skills": [
+        {"skill": "Security", "weight": 1.0},
+        {"skill": "Penetration Testing", "weight": 0.9},
+        {"skill": "OWASP", "weight": 0.8},
+        {"skill": "Network Security", "weight": 0.9},
+        {"skill": "Cryptography", "weight": 0.7}
+      ],
+      "recruiter_id": "recruiter004",
+      "applicants": [],
+      "created_at": "2024-01-22T10:00:00Z",
+      "updated_at": "2024-01-22T10:00:00Z"
+    },
+    {
+      "_id": "jd009",
+      "title": "Mobile Developer (React Native)",
+      "description": "Join our mobile team to build cross-platform mobile applications using React Native.",
+      "required_skills": [
+        {"skill": "React Native", "weight": 1.0},
+        {"skill": "JavaScript", "weight": 0.9},
+        {"skill": "Mobile Development", "weight": 0.9},
+        {"skill": "iOS", "weight": 0.7},
+        {"skill": "Android", "weight": 0.7}
+      ],
+      "recruiter_id": "recruiter005",
+      "applicants": [],
+      "created_at": "2024-01-23T10:00:00Z",
+      "updated_at": "2024-01-23T10:00:00Z"
+    },
+    {
+      "_id": "jd010",
+      "title": "Cloud Architect",
+      "description": "We need a cloud architect to design and implement cloud infrastructure solutions. AWS and Azure experience required.",
+      "required_skills": [
+        {"skill": "AWS", "weight": 1.0},
+        {"skill": "Azure", "weight": 0.9},
+        {"skill": "Cloud Architecture", "weight": 1.0},
+        {"skill": "Terraform", "weight": 0.8},
+        {"skill": "Kubernetes", "weight": 0.7}
+      ],
+      "recruiter_id": "recruiter005",
+      "applicants": [],
+      "created_at": "2024-01-24T10:00:00Z",
+      "updated_at": "2024-01-24T10:00:00Z"
+    }
+  ],
+  "candidates": [
+    {
+      "_id": "candidate001",
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "role": "candidate",
+      "skills": ["Python", "Django", "PostgreSQL", "Docker", "REST API"],
+      "resume_parsed": {
+        "skills": ["Python", "Django", "PostgreSQL", "Docker", "REST API"],
+        "experience": [
+          {
+            "period": "2020-2023",
+            "description": "Senior Python Developer at TechCorp"
+          }
+        ],
+        "education": [
+          {
+            "degree": "Bachelor",
+            "description": "BS Computer Science, State University"
+          }
+        ]
+      },
+      "assessments": [],
+      "emotion_summary": {},
+      "applications": [],
+      "created_at": "2024-01-10T10:00:00Z",
+      "updated_at": "2024-01-10T10:00:00Z"
+    },
+    {
+      "_id": "candidate002",
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "role": "candidate",
+      "skills": ["JavaScript", "React", "Node.js", "MongoDB", "AWS"],
+      "resume_parsed": {
+        "skills": ["JavaScript", "React", "Node.js", "MongoDB", "AWS"],
+        "experience": [
+          {
+            "period": "2019-2023",
+            "description": "Full Stack Developer at StartupXYZ"
+          }
+        ],
+        "education": [
+          {
+            "degree": "Bachelor",
+            "description": "BS Software Engineering, Tech University"
+          }
+        ]
+      },
+      "assessments": [],
+      "emotion_summary": {},
+      "applications": [],
+      "created_at": "2024-01-11T10:00:00Z",
+      "updated_at": "2024-01-11T10:00:00Z"
+    }
+  ],
+  "recruiters": [
+    {
+      "_id": "recruiter001",
+      "name": "John Recruiter",
+      "email": "john.recruiter@example.com",
+      "company": "TechCorp",
+      "role": "recruiter",
+      "posted_jds": ["jd001", "jd002"],
+      "created_at": "2024-01-01T10:00:00Z",
+      "updated_at": "2024-01-01T10:00:00Z"
+    },
+    {
+      "_id": "recruiter002",
+      "name": "Jane Recruiter",
+      "email": "jane.recruiter@example.com",
+      "company": "ML Solutions",
+      "role": "recruiter",
+      "posted_jds": ["jd003", "jd004"],
+      "created_at": "2024-01-02T10:00:00Z",
+      "updated_at": "2024-01-02T10:00:00Z"
+    },
+    {
+      "_id": "recruiter003",
+      "name": "Mike Recruiter",
+      "email": "mike.recruiter@example.com",
+      "company": "WebDev Inc",
+      "role": "recruiter",
+      "posted_jds": ["jd005", "jd006"],
+      "created_at": "2024-01-03T10:00:00Z",
+      "updated_at": "2024-01-03T10:00:00Z"
+    },
+    {
+      "_id": "recruiter004",
+      "name": "Sarah Recruiter",
+      "email": "sarah.recruiter@example.com",
+      "company": "Data Systems",
+      "role": "recruiter",
+      "posted_jds": ["jd007", "jd008"],
+      "created_at": "2024-01-04T10:00:00Z",
+      "updated_at": "2024-01-04T10:00:00Z"
+    },
+    {
+      "_id": "recruiter005",
+      "name": "Tom Recruiter",
+      "email": "tom.recruiter@example.com",
+      "company": "Cloud Services",
+      "role": "recruiter",
+      "posted_jds": ["jd009", "jd010"],
+      "created_at": "2024-01-05T10:00:00Z",
+      "updated_at": "2024-01-05T10:00:00Z"
+    }
+  ]
+}
+

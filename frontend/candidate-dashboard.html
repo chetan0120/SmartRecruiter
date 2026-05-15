@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - Smart Recruit</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Premium Dashboard Styles */
+        .dashboard-nav {
+            background: linear-gradient(135deg, #0b5ed7 0%, #0a4fb8 100%);
+            box-shadow: 0 4px 20px rgba(11, 94, 215, 0.15);
+            position: relative;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-right: auto;
+        }
+        .role-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(11, 94, 215, 0.2);
+            border-left: 4px solid #0b5ed7;
+            z-index: 1000;
+            animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.6s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+        }
+        .notification.hidden {
+            display: none;
+        }
+        .notification-icon {
+            font-size: 24px;
+            color: #0b5ed7;
+        }
+        .notification-content h4 {
+            margin: 0 0 4px 0;
+            color: #0b5ed7;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .notification-content p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            margin-left: auto;
+        }
+        .nav-user i {
+            font-size: 20px;
+        }
+        .nav-user span {
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .btn-text {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-text:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border: 1px solid #e3e8ff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(11, 94, 215, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.05) 0%, transparent 100%);
+            border-radius: 0 16px 0 100%;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(11, 94, 215, 0.15);
+            border-color: #0b5ed7;
+        }
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            opacity: 0.15;
+            color: #0b5ed7;
+        }
+        .dashboard-content {
+            padding-top: 32px;
+        }
+        .dashboard-section h1 {
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0b5ed7 0%, #0a4fb8 100%);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(11, 94, 215, 0.4);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: rgba(11, 94, 215, 0.08);
+            transform: translateX(4px);
+        }
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.1) 0%, rgba(102, 16, 242, 0.1) 100%);
+            border-left: 3px solid #0b5ed7;
+            font-weight: 600;
+            color: #0b5ed7;
+        }
+        .welcome-banner {
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(11, 94, 215, 0.2);
+        }
+        .welcome-banner h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .welcome-banner p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        /* Available JDs Section */
+        .available-jds-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .available-jds-header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .jd-card {
+            background: white;
+            border: 2px solid #e3e8ff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.08);
+        }
+        .jd-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(11, 94, 215, 0.15);
+            border-color: #0b5ed7;
+        }
+        .jd-card h3 {
+            color: #0b5ed7;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .jd-card p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .jd-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .skill-tag {
+            background: #e3f2fd;
+            color: #0b5ed7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .apply-btn {
+            background: linear-gradient(135deg, #0b5ed7 0%, #0a4fb8 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(11, 94, 215, 0.3);
+        }
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(11, 94, 215, 0.4);
+        }
+        .apply-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Success Notification -->
+    <div id="loginNotification" class="notification hidden">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <h4>Login Successful!</h4>
+            <p>Welcome back, <span id="notificationName">Candidate</span></p>
+        </div>
+    </div>
+
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="logo">
+                Smart Recruit
+                <span class="role-badge"><i class="fas fa-user"></i> Candidate</span>
+            </div>
+            <div class="nav-user">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName">Candidate</span>
+                <button id="logoutBtn" class="btn-text">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="nav-item active">
+                        <i class="fas fa-home"></i> Overview
+                    </a>
+                    <a href="#applications" class="nav-item">
+                        <i class="fas fa-paper-plane"></i> Applications
+                    </a>
+                    <a href="#resume" class="nav-item">
+                        <i class="fas fa-file-alt"></i> Resume
+                    </a>
+                    <a href="#assessments" class="nav-item">
+                        <i class="fas fa-clipboard-check"></i> Assessments
+                    </a>
+                    <a href="#skills" class="nav-item">
+                        <i class="fas fa-chart-line"></i> Skills Progress
+                    </a>
+                </nav>
+            </aside>
+
+            <div class="dashboard-content">
+                <section id="overview" class="dashboard-section">
+                    <div class="welcome-banner">
+                        <h2><i class="fas fa-rocket"></i> Welcome back, <span id="welcomeName">Candidate</span>!</h2>
+                        <p>Track your applications and grow your career with us</p>
+                    </div>
+                    <h1><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h1>
+                    
+                    <!-- Browse Jobs CTA -->
+                    <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 24px; border-radius: 16px; margin-bottom: 32px; box-shadow: 0 8px 24px rgba(40, 167, 69, 0.2); cursor: pointer; transition: all 0.3s ease;" onclick="document.querySelector('a[href=&quot;#applications&quot;]').click();" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(40, 167, 69, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(40, 167, 69, 0.2)';">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h2 style="margin: 0 0 8px 0; font-size: 24px; font-weight: 700;"><i class="fas fa-briefcase"></i> Browse Available Jobs</h2>
+                                <p style="margin: 0; font-size: 16px; opacity: 0.95;">Explore open positions and apply with one click!</p>
+                            </div>
+                            <i class="fas fa-arrow-right" style="font-size: 32px;"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-paper-plane stat-icon"></i>
+                            <div class="stat-value" id="totalApplications">0</div>
+                            <div class="stat-label"><i class="fas fa-briefcase"></i> Total Applications</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clipboard-check stat-icon"></i>
+                            <div class="stat-value" id="activeAssessments">0</div>
+                            <div class="stat-label"><i class="fas fa-tasks"></i> Active Assessments</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star stat-icon"></i>
+                            <div class="stat-value" id="matchScore">--</div>
+                            <div class="stat-label"><i class="fas fa-chart-bar"></i> Avg Match Score</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="applications" class="dashboard-section hidden">
+                    <h1><i class="fas fa-paper-plane"></i> My Applications</h1>
+                    <div id="availableJDs" class="applications-list" style="margin-bottom: 24px;">
+                        <!-- Available JDs to apply will be loaded here -->
+                    </div>
+                    <div id="applicationsList" class="applications-list">
+                        <!-- Applications will be loaded here -->
+                    </div>
+                </section>
+
+                <section id="resume" class="dashboard-section hidden">
+                    <h1><i class="fas fa-file-alt"></i> Resume Management</h1>
+                    <div class="resume-upload-area">
+                        <input type="file" id="resumeFile" accept=".pdf,.docx" class="file-input">
+                        <label for="resumeFile" class="file-label">
+                            <span class="file-icon">📄</span>
+                            <span>Upload Resume (PDF or DOCX)</span>
+                        </label>
+                        <div id="resumeActions" class="resume-actions hidden">
+                            <a id="resumeLink" class="resume-link" href="#" target="_blank" rel="noopener">View / Download Current Resume</a>
+                            <button id="deleteResumeBtn" type="button" class="btn btn-danger">Delete Resume</button>
+                        </div>
+                        <div id="resumeStatus" class="resume-status"></div>
+                        <div id="parsedResume" class="parsed-resume hidden"></div>
+                    </div>
+                </section>
+
+                <section id="assessments" class="dashboard-section hidden">
+                    <h1><i class="fas fa-clipboard-check"></i> Assessment History</h1>
+                    <div id="assessmentsList" class="assessments-list">
+                        <!-- Assessments will be loaded here -->
+                    </div>
+                </section>
+
+                <section id="skills" class="dashboard-section hidden">
+                    <h1><i class="fas fa-chart-line"></i> Skills Progress</h1>
+                    <div id="skillsProgress" class="skills-progress">
+                        <!-- Skills progress bars will be loaded here -->
+                    </div>
+                    <div id="emotionFeedback" class="emotion-feedback">
+                        <h2>Emotion Feedback & Learning Tips</h2>
+                        <div id="emotionTips" class="tips-list"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="/scripts.js"></script>
+</body>
+</html>
+

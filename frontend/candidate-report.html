@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Report - Smart Recruit</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="assessment-page">
+        <div class="assessment-container">
+            <div class="assessment-header" style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+                <div>
+                    <h2 style="margin:0;"><i class="fas fa-chart-pie"></i> Assessment Report</h2>
+                    <div id="reportSubtitle" style="margin-top:6px; color:#6c757d;">Loading...</div>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <a class="btn-secondary" href="/candidate-dashboard.html"><i class="fas fa-arrow-left"></i> Back</a>
+                </div>
+            </div>
+
+            <div id="reportStatus" class="assessment-content" style="margin-bottom:16px;">Loading report...</div>
+
+            <div class="assessment-content">
+                <div id="reportContent" class="hidden">
+                    <div class="detail-section">
+                        <h3>Overview</h3>
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                            <div style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">
+                                <div style="color:#6c757d; font-size:13px;">MCQ Score</div>
+                                <div id="scoreBox" style="font-size:22px; font-weight:800; color:#0b5ed7; margin-top:6px;">--</div>
+                            </div>
+                            <div style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">
+                                <div style="color:#6c757d; font-size:13px;">Time Taken</div>
+                                <div id="timeBox" style="font-size:22px; font-weight:800; margin-top:6px;">--</div>
+                            </div>
+                            <div style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">
+                                <div style="color:#6c757d; font-size:13px;">Proctoring Flags</div>
+                                <div id="flagsBox" style="font-size:22px; font-weight:800; margin-top:6px;">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Emotion Summary</h3>
+                        <div id="emotionBox" style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">--</div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Skill Gaps</h3>
+                        <div id="skillGapsBox" style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">--</div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Learning Plan</h3>
+                        <div id="learningPlanBox" style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">--</div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Proctoring Timeline</h3>
+                        <div id="proctoringBox" style="padding:14px; border:1px solid #e2e8f0; border-radius:10px;">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts.js"></script>
+</body>
+</html>

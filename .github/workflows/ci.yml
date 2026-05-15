@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        cd backend
+        pip install -r requirements.txt
+        pip install pytest pytest-django pytest-cov flake8 black
+    
+    - name: Run linter
+      run: |
+        cd backend
+        flake8 api/ smartrecruit/ --max-line-length=120 --exclude=migrations,__pycache__ || true
+    
+    - name: Check code formatting
+      run: |
+        cd backend
+        black --check api/ smartrecruit/ --line-length=120 || true
+    
+    - name: Run tests
+      run: |
+        cd backend
+        python manage.py test api.tests --verbosity=2
+    
+    - name: Generate coverage report
+      run: |
+        cd backend
+        coverage run --source='api' manage.py test api.tests
+        coverage report --omit='*/tests/*,*/migrations/*'
+    
+    - name: Check ML stubs
+      run: |
+        cd ml
+        python predict_stub.py || true
+  
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx@v2
+    
+    - name: Build backend Docker image
+      run: |
+        docker build -t smartrecruit-backend:test ./backend
+    
+    - name: Verify Docker Compose
+      run: |
+        docker-compose config
+

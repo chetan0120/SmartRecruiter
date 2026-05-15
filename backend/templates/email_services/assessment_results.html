@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Assessment Results</title></head>
+<body style="margin:0;padding:0;background:#f4f6f8;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;">
+    <tr><td align="center" style="padding:24px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;">
+        <tr><td align="center" style="background:#0b5ed7;padding:24px;">
+          <div style="font-family:Arial,sans-serif;font-size:24px;color:#fff;font-weight:700;">✅ Assessment Results</div>
+        </td></tr>
+        <tr><td style="padding:32px 24px;">
+          <p style="font-family:Arial,sans-serif;margin:0 0 16px;">Hi <strong>{{ recipient_name }}</strong>,</p>
+          <p style="font-family:Arial,sans-serif;margin:0 0 16px;">Assessment summary for <strong>{{ job_title }}</strong>:</p>
+
+          {% if is_recruiter %}
+          <div style="background:#f8f9fa;padding:16px;border-radius:8px;margin:20px 0;">
+            <p style="margin:0 0 8px;"><strong>Candidate:</strong> {{ candidate_name|default:"Candidate" }}</p>
+            <p style="margin:0;"><strong>Email:</strong> {{ candidate_email|default:"-" }}</p>
+          </div>
+          {% endif %}
+
+          <div style="background:#f0f9ff;border-left:4px solid #0b5ed7;padding:16px;margin:20px 0;">
+            <p style="margin:0 0 8px;font-weight:600;color:#0b5ed7;">📊 Score</p>
+            <p style="margin:0 0 8px;">MCQ: {{ mcq_correct|default:0 }} / {{ mcq_graded|default:0 }}</p>
+            <p style="margin:0;">Percent: {% if score_percent is not None %}{{ score_percent }}%{% else %}N/A{% endif %}</p>
+          </div>
+
+          <div style="background:#f8f9fa;border-left:4px solid #6c757d;padding:16px;margin:20px 0;">
+            <p style="margin:0 0 8px;font-weight:600;color:#111;">🧾 Result</p>
+            <p style="margin:0 0 8px;">Status: <strong>{{ result_status|default:"assessment_completed" }}</strong></p>
+            {% if result_status == "assessment_failed" and fail_reason %}
+            <p style="margin:0; color:#dc3545;"><strong>Fail reason:</strong> {{ fail_reason }}</p>
+            {% endif %}
+          </div>
+
+          <p style="font-family:Arial,sans-serif;margin:0 0 16px;">Time taken: {% if time_taken %}{{ time_taken }} seconds{% else %}N/A{% endif %}</p>
+
+          <p style="font-family:Arial,sans-serif;margin:16px 0 0;color:#6b7280;">This email contains only summary metrics. No raw video/audio is stored.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>New Application</title></head>
+<body style="margin:0;padding:0;background:#f4f6f8;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;">
+    <tr><td align="center" style="padding:24px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;">
+        <tr><td align="center" style="background:#28a745;padding:24px;">
+          <div style="font-family:Arial,sans-serif;font-size:24px;color:#fff;font-weight:700;">🎉 New Application Received!</div>
+        </td></tr>
+        <tr><td style="padding:32px 24px;">
+          <p style="font-family:Arial,sans-serif;margin:0 0 16px;">Hi <strong>{{ recruiter_name }}</strong>,</p>
+          <p style="font-family:Arial,sans-serif;margin:0 0 16px;">You have a new application for <strong>{{ job_title }}</strong>!</p>
+          <div style="background:#f8f9fa;padding:16px;border-radius:8px;margin:20px 0;">
+            <p style="margin:0 0 8px;"><strong>Candidate:</strong> {{ candidate_name }}</p>
+            <p style="margin:0 0 8px;"><strong>Email:</strong> {{ candidate_email }}</p>
+            <p style="margin:0;"><strong>Applied:</strong> {{ application_date }}</p>
+          </div>
+          <p style="font-family:Arial,sans-serif;margin:16px 0;">The candidate will complete an assessment. You'll be notified when results are ready for review.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>

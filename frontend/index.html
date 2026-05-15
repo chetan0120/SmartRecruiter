@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recruit - AI-Powered Recruitment Platform</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 94, 215, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(11, 94, 215, 0.2);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo::before {
+            content: '🎯';
+            font-size: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: white !important;
+            color: #0b5ed7 !important;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+            background: #f8f9fa !important;
+        }
+        /* Hero Section */
+        .hero-header {
+            min-height: 85vh;
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: moveBackground 20s linear infinite;
+        }
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+        .hero-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 40px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            color: white;
+        }
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+        .btn-large {
+            background: white;
+            color: #0b5ed7;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 255, 255, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: #0b5ed7;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Hero Visual - Carousel */
+        .hero-visual {
+            position: relative;
+        }
+        .hero-slider {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px 60px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            text-align: center;
+            z-index: 1;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+        .slide-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+        .slide h3 {
+            font-size: 30px;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .slide p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        /* About Section */
+        .about-section {
+            padding: 100px 40px;
+            background: white;
+            scroll-margin-top: 80px;
+        }
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about-content h2 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+        .about-content p {
+            font-size: 18px;
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        /* Features Section */
+        .features-section {
+            padding: 100px 40px;
+            background: #f8f9fa;
+            scroll-margin-top: 80px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 60px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(11, 94, 215, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(11, 94, 215, 0.2);
+        }
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 22px;
+            color: #0b5ed7;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .feature-card p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">SmartRecruit</div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="/signup.html">Sign Up</a>
+                    <a href="/signup.html" class="btn-primary">Get Started</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="hero-section" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">AI-Powered Recruitment</h1>
+                <p class="hero-subtitle">Match talent with opportunities using intelligent automation</p>
+                <div class="hero-cta">
+                    <a href="/signup.html" class="btn-large"><i class="fas fa-rocket"></i> Start Your Journey</a>
+                    <a href="#features" class="btn-secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-slider">
+                    <div class="slide active">
+                        <span class="slide-icon">🎯</span>
+                        <h3>Smart Matching</h3>
+                        <p>AI pairs candidates to roles with explainable reasons and intelligent insights.</p>
+                    </div>
+                    <div class="slide">
+                        <span class="slide-icon">⚡</span>
+                        <h3>Faster Hiring</h3>
+                        <p>Automated screening, assessments, and shortlists to accelerate your recruitment.</p>
+                    </div>
+                    <div class="slide">
+                        <span class="slide-icon">🔒</span>
+                        <h3>Privacy First</h3>
+                        <p>Secure, privacy-first insights from resumes and interviews you can trust.</p>
+                    </div>
+                </div>
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2><i class="fas fa-building"></i> About Smart Recruit</h2>
+                <p>
+                    Smart Recruit is an AI-powered recruitment platform that revolutionizes the hiring process. 
+                    We combine cutting-edge artificial intelligence with privacy-first principles to match the right 
+                    talent with the right opportunities.
+                </p>
+                <p>
+                    Our mission is to make recruitment faster, smarter, and more efficient while maintaining the highest 
+                    standards of candidate privacy and data security. We believe in transparent AI that provides 
+                    explainable insights to both recruiters and candidates.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-alt" style="color: #0b5ed7;"></i></div>
+                    <h3>ATS Resume Parsing</h3>
+                    <p>Automated extraction of skills, experience, and education from resumes with AI precision</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bullseye" style="color: #6610f2;"></i></div>
+                    <h3>Smart Matching</h3>
+                    <p>AI-powered candidate-JD matching with explainable insights and scoring</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-smile" style="color: #28a745;"></i></div>
+                    <h3>Emotion Analysis</h3>
+                    <p>Privacy-first emotion scoring for candidate assessments and interviews</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt" style="color: #dc3545;"></i></div>
+                    <h3>Privacy First</h3>
+                    <p>No raw audio/video storage. Only derived metrics are retained securely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SmartRecruit. Privacy-first recruitment platform.</p>
+        </div>
+    </footer>
+
+    <script src="/scripts.js"></script>
+    <script>
+        // Auto-sliding carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance every 4 seconds
+        setInterval(nextSlide, 4000);
+        
+        // Manual dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Smooth scroll for anchor links with offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navbarHeight = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

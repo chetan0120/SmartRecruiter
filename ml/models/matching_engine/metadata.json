@@ -1,0 +1,16 @@
+{
+  "input_dim": 5,
+  "input_features": [
+    "skill_overlap",
+    "years_match",
+    "assessment_score",
+    "recency",
+    "emotion_score"
+  ],
+  "hidden_dims": [
+    64,
+    32,
+    16
+  ],
+  "output": "match_score (0-1, scale to 0-100)"
+}

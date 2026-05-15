@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: smartrecruit_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-password}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB:-smartrecruit}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - smartrecruit_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartrecruit_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=${SECRET_KEY:-django-insecure-change-this-in-production}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-django-insecure-change-this-in-production}
+      - MONGODB_HOST=mongodb
+      - MONGODB_PORT=27017
+      - MONGODB_DB=${MONGODB_DB:-smartrecruit}
+      - MONGODB_USER=${MONGODB_USER:-admin}
+      - MONGODB_PASSWORD=${MONGODB_PASSWORD:-password}
+      - EMAIL_HOST=${EMAIL_HOST:-smtp.gmail.com}
+      - EMAIL_PORT=${EMAIL_PORT:-587}
+      - EMAIL_HOST_USER=${EMAIL_HOST_USER:-}
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD:-}
+    volumes:
+      - ./backend:/app
+      - ./ml:/app/ml_models
+    depends_on:
+      - mongodb
+    networks:
+      - smartrecruit_network
+    command: >
+      sh -c "python manage.py migrate --noinput || true &&
+             python manage.py runserver 0.0.0.0:8000"
+
+  frontend:
+    image: nginx:alpine
+    container_name: smartrecruit_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    networks:
+      - smartrecruit_network
+
+volumes:
+  mongodb_data:
+
+networks:
+  smartrecruit_network:
+    driver: bridge
+

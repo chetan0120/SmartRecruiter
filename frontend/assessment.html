@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment - Smart Recruit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .assessment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .assessment-header {
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .webcam-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+        .status-light {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #dc3545;
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+            animation: pulse-red 2s infinite;
+        }
+        .status-light.green {
+            background: #28a745;
+            box-shadow: 0 0 20px rgba(40, 167, 69, 0.8);
+            animation: pulse-green 1s infinite;
+        }
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(40, 167, 69, 1); }
+        }
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(220, 53, 69, 0.8); }
+        }
+        .webcam-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 280px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .webcam-header {
+            background: #0b5ed7;
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #webcamVideo {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #000;
+        }
+        .emotion-display {
+            padding: 10px;
+            background: #f8f9fa;
+            font-size: 12px;
+        }
+        .emotion-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+        .consent-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .consent-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+        }
+        .consent-content h2 {
+            color: #0b5ed7;
+            margin-bottom: 20px;
+        }
+        .consent-content ul {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 2;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0b5ed7 0%, #6610f2 100%);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .question-container {
+            padding: 40px;
+            min-height: 400px;
+        }
+        .question-title {
+            font-size: 24px;
+            color: #0b5ed7;
+            margin-bottom: 30px;
+        }
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .option-btn {
+            padding: 20px;
+            border: 2px solid #e3e8ff;
+            border-radius: 12px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        .option-btn:hover {
+            border-color: #0b5ed7;
+            background: #f0f4ff;
+        }
+        .option-btn.selected {
+            border-color: #0b5ed7;
+            background: #e3f2fd;
+            font-weight: 600;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #e3e8ff;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        .assessment-actions {
+            padding: 20px 40px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+        }
+        .hidden { display: none !important; }
+        .paused-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(220, 53, 69, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            color: white;
+            text-align: center;
+        }
+        .paused-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .timer-display {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Webcam Container -->
+    <div id="webcamContainer" class="webcam-container hidden">
+        <div class="webcam-header">
+            <span><i class="fas fa-video"></i> Live Monitoring</span>
+            <div class="status-light" id="statusLight"></div>
+        </div>
+        <video id="webcamVideo" autoplay playsinline muted></video>
+        <canvas id="faceCanvas" style="display:none;"></canvas>
+        <div class="emotion-display">
+            <div class="emotion-item">
+                <span>Face Detected:</span>
+                <strong id="faceStatus">No</strong>
+            </div>
+            <div class="emotion-item">
+                <span>Dominant Emotion:</span>
+                <strong id="emotionStatus">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paused Overlay -->
+    <div id="pausedOverlay" class="paused-overlay hidden">
+        <div class="paused-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 80px; margin-bottom: 20px;"></i>
+            <h2>Assessment Paused</h2>
+            <p style="font-size: 20px; margin: 20px 0;">Your face is not visible. Please position yourself in front of the camera.</p>
+            <p style="font-size: 16px; opacity: 0.9;">The assessment will resume automatically when your face is detected.</p>
+        </div>
+    </div>
+
+    <div class="assessment-container">
+        <header class="assessment-header">
+            <div>
+                <h1><i class="fas fa-clipboard-check"></i> Assessment</h1>
+                <div class="timer-display" id="timerDisplay">Time: 00:00</div>
+            </div>
+            <div class="webcam-indicator">
+                <div class="status-light" id="headerStatusLight"></div>
+                <span id="headerStatus">Waiting for camera...</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Consent Modal -->
+            <div id="consentModal" class="consent-modal">
+                <div class="consent-content">
+                    <h2><i class="fas fa-video"></i> Webcam & Emotion Analysis</h2>
+                    <p style="margin: 20px 0;">This assessment requires webcam access for continuous monitoring and emotion analysis.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> Your face must be visible throughout the assessment</li>
+                        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> Assessment pauses automatically if face not detected</li>
+                        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> Green light = Face detected, Red light = Face not visible</li>
+                        <li><i class="fas fa-check-circle" style="color: #28a745;"></i> Emotion data helps recruiters understand engagement</li>
+                        <li><i class="fas fa-shield-alt" style="color: #0b5ed7;"></i> Raw video is never stored, only emotion metrics</li>
+                    </ul>
+                    <div style="margin: 30px 0; padding: 20px; background: #fff3cd; border-radius: 10px; border-left: 4px solid #ffc107;">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Important:</strong> You must grant camera permission to proceed with this assessment.
+                    </div>
+                    <div id="cameraError" style="margin: 10px 0 0; color: #dc3545; font-weight: 600;"></div>
+                    <button id="consentAccept" class="btn-primary"><i class="fas fa-video"></i> Enable Camera & Start</button>
+                    <button id="consentDecline" class="btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+
+            <!-- Assessment Content -->
+            <div id="assessmentContent" class="hidden">
+                <div id="questionContainer" class="question-container">
+                    <div class="question-title" id="questionTitle">Loading...</div>
+                    <div id="answerArea"></div>
+                </div>
+                <div class="assessment-actions">
+                    <button id="prevBtn" class="btn-secondary" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+                    <span id="questionProgress">Question 1 of 5</span>
+                    <button id="nextBtn" class="btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                    <button id="submitBtn" class="btn-primary hidden"><i class="fas fa-paper-plane"></i> Submit Assessment</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@latest"></script>
+    <script src="/scripts.js"></script>
+    <script src="/assessment-handler.js"></script>
+</body>
+</html>
+
